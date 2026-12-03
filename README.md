@@ -7,11 +7,37 @@
 
 ## 安装
 
-把本仓库整个目录放到工程里即可，不需要 `pip install`：
+clone 下来就能用，不需要 `pip install`：
+
+```bash
+git clone https://github.com/gemli-creator/quicklink_l2.git
+cd quicklink_l2
+python test_quicklink.py        # 改好里面的 IP，连真机跑
+```
+
+仓库结构：
+
+```
+quicklink_l2/                ← 仓库根（clone 下来的目录）
+├── README.md
+├── test_quicklink.py        # 精简示例：改 IP 直接跑
+└── quicklink_l2/            # 包本体，整个目录拷进你的工程就能用
+    ├── __init__.py          # 门面 + 完整使用文档
+    ├── rig.py
+    ├── driver.py
+    ├── tool.py
+    ├── bus.py
+    ├── protocol.py
+    ├── transport.py
+    ├── ur.py
+    └── safety.py
+```
+
+在自己的工程里用：
 
 ```
 你的工程/
-├── quicklink_l2/      ← 本仓库
+├── quicklink_l2/    ← 从仓库里拷出来
 └── your_app.py
 ```
 
@@ -67,16 +93,15 @@ ur_utils.enable_tool_communication("192.168.56.101")   # 发 URScript 开 TCI
 ## 结构
 
 ```
-quicklink_l2/
-├── __init__.py      # 门面 + 完整使用文档（Rig / QuickLink / AG95 / ur_utils）
-├── rig.py           # 高层 API：ready / lock / unlock / 夹爪
-├── driver.py        # 设备驱动层
-├── tool.py          # AG-95 夹爪 / DGM 吸盘
-├── bus.py           # Modbus 事务层（定帧、重同步、重试）
-├── protocol.py      # 寄存器、CRC16、帧构造与解析
-├── transport.py     # 串口 / TCP 链路
-├── ur.py            # UR 工具法兰 485 + URScript
-└── safety.py        # 互锁与安全检查
-examples/
-└── quicklink_test.py
+quicklink_l2/            # 包本体
+├── __init__.py          # 门面 + 完整使用文档（Rig / QuickLink / AG95 / ur_utils）
+├── rig.py               # 高层 API：ready / lock / unlock / 夹爪
+├── driver.py            # 设备驱动层
+├── tool.py              # AG-95 夹爪 / DGM 吸盘
+├── bus.py               # Modbus 事务层（定帧、重同步、重试）
+├── protocol.py          # 寄存器、CRC16、帧构造与解析
+├── transport.py         # 串口 / TCP 链路
+├── ur.py                # UR 工具法兰 485 + URScript
+└── safety.py            # 互锁与安全检查
+test_quicklink.py        # 精简示例
 ```
